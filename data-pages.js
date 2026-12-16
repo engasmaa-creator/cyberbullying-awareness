@@ -8,7 +8,7 @@ const SITE = {
     dir: "ltr",
     siteName: "CyberAware",
     siteTag: "Awareness & Protection Platform",
-    nav: { home: "Home", types: "Types", guide: "Protection Guide", report: "Report", rights: "Digital Rights", dashboard: "Dashboard" },
+    nav: { home: "Home", types: "Types", history: "Background", guide: "Protection Guide", report: "Report", rights: "Digital Rights", dashboard: "Dashboard" },
     langButton: "العربية",
     footer: {
       line1: "A student project on cyberbullying awareness and digital rights.",
@@ -18,17 +18,19 @@ const SITE = {
     home: {
       badge: "Awareness · Protection · Data",
       title: "Know the bullying. Know what to do about it.",
-      lead: "A guide to the six most common forms of cyberbullying, how to deal with each one, the digital rights that protect you, and the numbers behind the problem.",
+      hl: "Know what to do about it.",
+      lead: "A guide to the six most common forms of cyberbullying worldwide, how to deal with each one, the digital rights that protect you, and the numbers behind the problem.",
       cta1: "Explore the types",
       cta2: "Report an incident",
       stats: [
-        { value: "46%", label: "of surveyed U.S. teens aged 13 to 17 experienced at least one form of online harassment (Pew Research Center, 2022)." },
-        { value: "13%", label: "of surveyed children aged 8 to 12 were excluded from online chats and groups (CyberSafeKids, 2024-2025)." },
-        { value: "6", label: "types of cyberbullying explained, each with its own step-by-step guidance." }
+        { value: "1 in 6", label: "adolescents aged 11 to 15 said they were cyberbullied in the past couple of months.", src: "WHO/Europe, HBSC survey, 44 countries, 2024" },
+        { value: "1 in 3", label: "young people in 30 countries said they had been a victim of online bullying.", src: "UNICEF U-Report poll, 2019" },
+        { value: "1 in 10", label: "children is affected by cyberbullying worldwide, by UNESCO's estimate.", src: "UNESCO, Behind the numbers, 2019" }
       ],
       sectionsTitle: "What you will find here",
       sections: [
         { page: "types", title: "Cyberbullying types", text: "Six types, each with a definition, examples, effects and the right way to respond." },
+        { page: "history", title: "Where it came from", text: "The origin of the term, how awareness and laws developed, and Egypt\'s own laws." },
         { page: "guide", title: "Protection guide", text: "What to do before, during and after an incident, plus a safety checklist you can score." },
         { page: "report", title: "Report an incident", text: "A demo form that shows how a report is collected. Nothing is stored or sent." },
         { page: "rights", title: "Digital rights", text: "Privacy, data protection, freedom of expression, online safety and the right to report." },
@@ -116,10 +118,20 @@ const SITE = {
       submit: "Submit report",
       successTitle: "Report submitted successfully",
       successText: "Your demo report was submitted successfully.",
-      successNote: "No data was stored or sent to any authority.",
+      successNote: "Saved in this browser only. Nothing was sent to any platform or authority.",
       again: "Submit another report",
       error: "Please complete all fields, and write at least 10 characters in the description.",
-      privacy: "Your information is not stored or sent anywhere. This is a demonstration form.",
+      privacy: "Your reports stay in this browser only. Nothing is sent to any platform or authority.",
+      savedTitle: "Reports saved in this browser",
+      savedLead: "Each demo report you submit is kept in this browser's own storage so you can see it below. It never leaves your device, and clearing your browser data removes it.",
+      savedCount: "reports saved",
+      savedEmpty: "No reports saved yet. Submit the form above to try it.",
+      savedClear: "Clear all",
+      savedConfirm: "Delete every saved report? This cannot be undone.",
+      savedConfirmYes: "Yes, delete",
+      savedConfirmNo: "Cancel",
+      savedCols: { type: "Type", platform: "Platform", severity: "Severity", date: "Date" },
+      sevLabels: ["Low", "Medium", "High", "Not sure"],
       realHelpTitle: "For a real report",
       realHelp: "Use the platform's own reporting tool, then contact the Egyptian cybercrime hotline on 108, or the child helpline on 16000.",
       ageOptions: ["Select age group", "Under 13", "13-17", "18-24", "25-34", "35-44", "45-54", "55+", "Prefer not to say"],
@@ -223,6 +235,51 @@ const SITE = {
       ],
       reportCta: "Open the demo report form"
     },
+    history: {
+      title: "Background: where cyberbullying came from",
+      lead: "The word is younger than the internet itself. This is how the idea appeared, how research and law caught up, and where Egypt stands today.",
+      originTitle: "The term",
+      originText: "The word cyberbullying was coined in 1999 by the Canadian educator Bill Belsey, who used it for the deliberate and hostile use of information technology to harm others. Researchers later built on the older definition of school bullying: aggressive behaviour that is repeated over time and rests on an imbalance of power between the two sides.",
+      originNote: "The 1999 date comes from the academic literature. The definition of bullying quoted here is the one used in the international surveys behind the UNESCO figures on the next pages.",
+      timelineTitle: "How it grew",
+      timelineLead: "Every new way of talking online created a new way of being hurt.",
+      timeline: [
+        { year: "1990s", title: "Chat rooms and email", text: "Abuse moved from the schoolyard to the screen: group messages, insults in chat rooms, and rumours that spread faster than any school could follow." },
+        { year: "1999", title: "The word appears", text: "Bill Belsey uses the term cyberbullying to describe harm carried out through technology. Within a few years it enters academic research as a field of its own." },
+        { year: "2004-2012", title: "The smartphone years", text: "A camera in every pocket and the rise of social networks made recording and publishing easy, and a humiliating photo could reach hundreds of people in minutes." },
+        { year: "2013-2019", title: "Research catches up", text: "Large international surveys start measuring the problem across dozens of countries, and UNESCO publishes Behind the numbers in 2019 with data from 144 countries." },
+        { year: "2020 onwards", title: "Always connected", text: "Remote schooling, younger children online and recommendation algorithms that push harmful content further. WHO/Europe data from 2024 show cyberbullying higher than it was in 2018." }
+      ],
+      lawTitle: "The legal road",
+      lawLead: "Three instruments that now shape how countries answer online abuse.",
+      law: [
+        { title: "Budapest Convention on Cybercrime, 2001", text: "Opened for signature in Budapest in November 2001 and in force since 2004. It was the first international treaty on cybercrime, drawn up by the Council of Europe to bring national laws and cross-border cooperation closer together.", src: "Council of Europe" },
+        { title: "UN Convention on the Rights of the Child, General Comment 25, 2021", text: "The UN Committee on the Rights of the Child set out how the Convention applies in the digital environment, including the duty to protect children from violence and abuse online.", src: "OHCHR" },
+        { title: "EU Digital Services Act, 2022", text: "Requires platforms used by minors to put measures in place for a high level of privacy, safety and security for children, and requires the largest platforms to assess and reduce the risks they create for minors.", src: "Regulation (EU) 2022/2065" }
+      ],
+      egyptTitle: "Egypt",
+      egyptLead: "Two laws from 2018 and 2020, on top of the Child Law, carry most of the weight here.",
+      egypt: [
+        { title: "Child Law No. 12 of 1996, amended by Law 126 of 2008", text: "The framework law for children's rights in Egypt and the legal basis of the National Council for Childhood and Motherhood." },
+        { title: "Law No. 175 of 2018 on Anti-Cyber and Information Technology Crimes", text: "Issued on 14 August 2018 and in force from 15 August 2018. It is the law usually cited in Egypt for online threats, blackmail and defamation, and it sets penalties for misuse of information technology." },
+        { title: "Law No. 151 of 2020 on Personal Data Protection", text: "Governs the electronic processing of personal data, in whole or in part, and sets the conditions for collecting, using and keeping it." }
+      ],
+      sourcesTitle: "Sources",
+      sourcesNote: "Every figure and date on this site comes from one of these sources. Open them to check.",
+      sources: [
+        { label: "WHO/Europe: One in six school-aged children experiences cyberbullying (2024)", url: "https://www.who.int/europe/news/item/27-03-2024-one-in-six-school-aged-children-experiences-cyberbullying--finds-new-who-europe-study" },
+        { label: "UNICEF: One in three young people in 30 countries report being a victim of online bullying (2019)", url: "https://www.unicef.org/press-releases/unicef-poll-more-third-young-people-30-countries-report-being-victim-online-bullying" },
+        { label: "UNESCO: Behind the numbers, ending school violence and bullying (2019)", url: "https://unesdoc.unesco.org/ark:/48223/pf0000366483" },
+        { label: "Pew Research Center: Teens and Cyberbullying 2022", url: "https://www.pewresearch.org/internet/2022/12/15/teens-and-cyberbullying-2022/" },
+        { label: "CyberSafeKids: A Life Behind the Screens, 2024-2025 (Ireland)", url: "https://www.cybersafekids.ie/report2025/" },
+        { label: "Council of Europe: the Budapest Convention on Cybercrime", url: "https://www.coe.int/en/web/cybercrime/25-years-of-the-convention-on-cybercrime-budapest-convention-" },
+        { label: "OHCHR: General comment No. 25 on children's rights in relation to the digital environment (2021)", url: "https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-25-2021-childrens-rights-relation" },
+        { label: "EUR-Lex: Regulation (EU) 2022/2065, the Digital Services Act", url: "https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng" },
+        { label: "WIPO Lex: Egypt, Law No. 175 of 2018 on Anti-Cyber and Information Technology Crimes", url: "https://www.wipo.int/wipolex/en/legislation/details/19959" },
+        { label: "ILO NATLEX: Egypt, Law No. 151 of 2020 on the Protection of Personal Data", url: "https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/111246/EGY111246%20Eng.pdf" },
+        { label: "UNODC SHERLOC: Egypt, Child Law No. 12 of 1996 amended by Law 126 of 2008", url: "https://sherloc.unodc.org/cld/uploads/res/document/egy/2002/egypt_child_act_english_html/Egypt_Child_Act_English.pdf" }
+      ]
+    },
     dashboard: {
       title: "Analytics dashboard",
       lead: "How reports are distributed by type, platform, severity and age group.",
@@ -290,7 +347,7 @@ const SITE = {
     dir: "rtl",
     siteName: "واعي",
     siteTag: "منصة التوعية والحماية",
-    nav: { home: "الرئيسية", types: "الأنواع", guide: "دليل الحماية", report: "الإبلاغ", rights: "الحقوق الرقمية", dashboard: "لوحة التحليلات" },
+    nav: { home: "الرئيسية", types: "الأنواع", history: "الخلفية", guide: "دليل الحماية", report: "بلّغ", rights: "الحقوق الرقمية", dashboard: "لوحة التحليلات" },
     langButton: "English",
     footer: {
       line1: "مشروع طلابي للتوعية بالتنمر الإلكتروني والحقوق الرقمية.",
@@ -300,17 +357,19 @@ const SITE = {
     home: {
       badge: "توعية · حماية · تحليل",
       title: "اعرف التنمر، واعرف تتصرف إزاي.",
-      lead: "دليل لأشهر ستة أشكال من التنمر الإلكتروني، وكيفية التعامل مع كل شكل، والحقوق الرقمية التي تحميك، والأرقام التي توضح حجم المشكلة.",
-      cta1: "استكشف الأنواع",
-      cta2: "سجّل بلاغًا تجريبيًا",
+      hl: "واعرف تتصرف إزاي.",
+      lead: "دليل لأشهر ستة أشكال من التنمر الإلكتروني حول العالم، وكيفية التعامل مع كل شكل، والحقوق الرقمية التي تحميك، والأرقام التي توضح حجم المشكلة.",
+      cta1: "يلا نشوف الأنواع",
+      cta2: "جرّب تسجّل بلاغ",
       stats: [
-        { value: "46%", label: "من المراهقين في الولايات المتحدة (13-17 عامًا) الذين شملهم الاستطلاع تعرضوا لشكل واحد على الأقل من المضايقة الإلكترونية (Pew Research Center، 2022)." },
-        { value: "13%", label: "من الأطفال الذين شملتهم الدراسة (8-12 عامًا) تعرضوا للاستبعاد من المحادثات والمجموعات الإلكترونية (CyberSafeKids، 2024-2025)." },
-        { value: "6", label: "أنواع من التنمر الإلكتروني مشروحة، ولكل نوع إرشادات خطوة بخطوة." }
+        { value: "1 من كل 6", label: "مراهقين بين 11 و15 سنة أفادوا بتعرضهم للتنمر الإلكتروني في الشهرين الأخيرين.", src: "منظمة الصحة العالمية/أوروبا، مسح HBSC، 44 دولة، 2024" },
+        { value: "1 من كل 3", label: "شباب في 30 دولة قالوا إنهم وقعوا ضحية تنمر إلكتروني.", src: "استطلاع اليونيسف U-Report، 2019" },
+        { value: "1 من كل 10", label: "أطفال في العالم يتأثرون بالتنمر الإلكتروني بحسب تقدير اليونسكو.", src: "اليونسكو، تقرير Behind the numbers، 2019" }
       ],
       sectionsTitle: "ماذا ستجد هنا",
       sections: [
         { page: "types", title: "أنواع التنمر الإلكتروني", text: "ستة أنواع، لكل نوع تعريف وأمثلة وآثار وطريقة التعامل الصحيحة." },
+        { page: "history", title: "من أين جاء المصطلح", text: "أصل الكلمة، وكيف تطوّر الوعي والقوانين، والقوانين المصرية التي تحمي الأطفال." },
         { page: "guide", title: "دليل الحماية", text: "ما تفعله قبل الواقعة وأثناءها وبعدها، مع قائمة تحقق للأمان تحسب نتيجتك." },
         { page: "report", title: "الإبلاغ عن واقعة", text: "نموذج تجريبي يوضح كيف يُسجَّل البلاغ. لا يُحفظ شيء ولا يُرسل." },
         { page: "rights", title: "الحقوق الرقمية", text: "الخصوصية، وحماية البيانات، وحرية التعبير، والأمان، والحق في الإبلاغ." },
@@ -362,14 +421,14 @@ const SITE = {
         "حافظ على تحديث التطبيقات والأجهزة."
       ],
       checklistTitle: "قائمة التحقق للأمان",
-      checklistLead: "حدد العادات التي تتبعها بالفعل وشاهد نتيجتك من 4.",
+      checklistLead: "علّم على العادات اللي بتعملها فعلًا، وشوف نتيجتك من 4.",
       checklist: [
         "أستخدم كلمات مرور قوية ومختلفة.",
         "أقوم بتفعيل المصادقة الثنائية.",
         "أتجنب الروابط المشبوهة.",
         "أقوم بتحديث تطبيقاتي بانتظام."
       ],
-      scoreLabel: "نتيجة الأمان",
+      scoreLabel: "نتيجتك في الأمان",
       scoreText: [
         "بداية جيدة. اختر عادة واحدة تضيفها هذا الأسبوع.",
         "أنت في الطريق. عادتان إضافيتان تصنعان فرقًا حقيقيًا.",
@@ -394,14 +453,24 @@ const SITE = {
       type: "نوع التنمر",
       severity: "درجة الخطورة",
       description: "وصف الواقعة",
-      descriptionPlaceholder: "اكتب ما حدث...",
-      submit: "إرسال البلاغ",
-      successTitle: "تم إرسال البلاغ بنجاح",
-      successText: "تم تسجيل بلاغك التجريبي بنجاح.",
-      successNote: "لم تُحفظ أي بيانات ولم تُرسل إلى أي جهة.",
-      again: "إرسال بلاغ آخر",
-      error: "اكمل كل الحقول، واكتب 10 أحرف على الأقل في وصف الواقعة.",
-      privacy: "معلوماتك لا تُحفظ ولا تُرسل إلى أي مكان. هذا نموذج تجريبي.",
+      descriptionPlaceholder: "احكيلنا إيه اللي حصل...",
+      submit: "ابعت البلاغ (تجريبي)",
+      successTitle: "تمام، بلاغك التجريبي اتسجّل",
+      successText: "البلاغ محفوظ عندك هنا في المتصفح ده.",
+      successNote: "محفوظ في المتصفح ده بس، ومفيش حاجة اتبعتت لأي منصة أو أي حد.",
+      again: "سجّل بلاغ تاني",
+      error: "استنى، في حاجة ناقصة: كمّل كل الحقول واكتب 10 حروف على الأقل في الوصف.",
+      privacy: "بلاغاتك بتتحفظ في المتصفح ده بس، ومفيش أي حاجة بتتبعت لأي منصة أو أي حد.",
+      savedTitle: "البلاغات المحفوظة في هذا المتصفح",
+      savedLead: "كل بلاغ تجريبي بتسيبه بيتحفظ في مساحة التخزين الخاصة بالمتصفح ده، وتلاقيه هنا. مش بيخرج من جهازك، وبتقدر تمسحه وقت ما تحب.",
+      savedCount: "بلاغ محفوظ",
+      savedEmpty: "لسه مفيش بلاغات محفوظة. جرّب تسجّل بلاغ من الفورم اللي فوق، وهتلاقيه هنا.",
+      savedClear: "امسح الكل",
+      savedConfirm: "متأكد إنك عايز تمسح كل البلاغات المحفوظة؟ مش هينفع نرجّعها تاني.",
+      savedConfirmYes: "أيوه، امسح",
+      savedConfirmNo: "لا، سيبها",
+      savedCols: { type: "النوع", platform: "المنصة", severity: "الخطورة", date: "التاريخ" },
+      sevLabels: ["منخفضة", "متوسطة", "مرتفعة", "غير متأكد"],
       realHelpTitle: "للبلاغ الحقيقي",
       realHelp: "استخدم أداة الإبلاغ داخل المنصة نفسها، ثم تواصل مع الخط الساخن لمكافحة جرائم المعلومات 108، أو خط نجدة الطفل 16000.",
       ageOptions: ["اختر الفئة العمرية", "أقل من 13", "13-17", "18-24", "25-34", "35-44", "45-54", "55+", "أفضل عدم الإفصاح"],
@@ -505,10 +574,55 @@ const SITE = {
       ],
       reportCta: "افتح نموذج البلاغ التجريبي"
     },
+    history: {
+      title: "الخلفية: من أين جاء التنمر الإلكتروني؟",
+      lead: "الكلمة نفسها أحدث من الإنترنت. هذه قصة المصطلح، وكيف لحقت به الأبحاث والقوانين، وأين تقف مصر اليوم.",
+      originTitle: "المصطلح",
+      originText: "صاغ المعلّم الكندي بيل بيلسي مصطلح «التنمر الإلكتروني» عام 1999، واستخدمه للاستخدام المتعمّد والعدائي لتقنية المعلومات بقصد إيذاء الآخرين. ثم بُني التعريف لاحقًا على التعريف الأقدم للتنمر المدرسي: سلوك عدواني يتكرر مع الوقت ويقوم على اختلال في التوازن بين الطرفين.",
+      originNote: "تاريخ 1999 مأخوذ من الأدبيات الأكاديمية، أما تعريف التنمر فمأخوذ من التعريف المستخدم في المسوح الدولية التي تستند إليها أرقام اليونسكو في الصفحات التالية.",
+      timelineTitle: "كيف كبرت المشكلة",
+      timelineLead: "كل طريقة جديدة للكلام على الإنترنت خلقت طريقة جديدة للإيذاء.",
+      timeline: [
+        { year: "التسعينيات", title: "غرف الدردشة والبريد", text: "انتقلت الإساءة من فناء المدرسة إلى الشاشة: رسائل جماعية، وشتائم في غرف الدردشة، وشائعات تنتشر أسرع مما تستطيع أي مدرسة أن تلحق بها." },
+        { year: "1999", title: "ظهور المصطلح", text: "يستخدم بيل بيلسي مصطلح cyberbullying ليصف إيذاءً يحدث عبر التقنية، وخلال سنوات قليلة يصبح المصطلح مجالًا بحثيًا قائمًا بذاته." },
+        { year: "2004-2012", title: "سنوات الهاتف الذكي", text: "كاميرا في كل جيب، وانتشار شبكات التواصل، فصار التسجيل والنشر سهلًا، ويمكن لصورة مسيئة أن تصل إلى مئات الأشخاص في دقائق." },
+        { year: "2013-2019", title: "تراكم الأبحاث", text: "تبدأ مسوح دولية واسعة في قياس الظاهرة في عشرات الدول، وتنشر اليونسكو تقريرها Behind the numbers عام 2019 ببيانات من 144 دولة." },
+        { year: "2020 وما بعدها", title: "اتصال دائم", text: "التعليم عن بعد، وأطفال أصغر سنًا على الإنترنت، وخوارزميات تدفع المحتوى المؤذي إلى الأمام. وبيانات منظمة الصحة العالمية لعام 2024 تُظهر أن التنمر الإلكتروني أعلى مما كان عليه في 2018." }
+      ],
+      lawTitle: "المسار القانوني الدولي",
+      lawLead: "ثلاثة صكوك تصوغ اليوم طريقة رد الدول على الإساءة عبر الإنترنت.",
+      law: [
+        { title: "اتفاقية بودابست بشأن الجريمة الإلكترونية، 2001", text: "فُتحت للتوقيع في بودابست في نوفمبر 2001، ودخلت حيز النفاذ عام 2004. وهي أول معاهدة دولية بشأن الجريمة الإلكترونية، أعدّها مجلس أوروبا لتقريب القوانين الوطنية وللتعاون العابر للحدود.", src: "مجلس أوروبا" },
+        { title: "اتفاقية حقوق الطفل، التعليق العام رقم 25، 2021", text: "أوضحت لجنة حقوق الطفل بالأمم المتحدة كيف تنطبق الاتفاقية في البيئة الرقمية، بما في ذلك واجب حماية الأطفال من العنف والإساءة عبر الإنترنت.", src: "المفوضية السامية لحقوق الإنسان" },
+        { title: "قانون الخدمات الرقمية الأوروبي، 2022", text: "يُلزم المنصات التي يستخدمها القاصرون باتخاذ تدابير لمستوى عالٍ من الخصوصية والسلامة والأمان للأطفال، ويُلزم أكبر المنصات بتقييم المخاطر التي تسببها للقاصرين وتقليلها.", src: "اللائحة (EU) 2022/2065" }
+      ],
+      egyptTitle: "مصر",
+      egyptLead: "قانونان صدرا في 2018 و2020، إضافة إلى قانون الطفل، هما الأكثر صلة هنا.",
+      egypt: [
+        { title: "قانون الطفل رقم 12 لسنة 1996 المعدّل بالقانون 126 لسنة 2008", text: "القانون الإطاري لحقوق الطفل في مصر، والأساس القانوني لعمل المجلس القومي للطفولة والأمومة." },
+        { title: "قانون رقم 175 لسنة 2018 بشأن مكافحة جرائم تقنية المعلومات", text: "صدر في 14 أغسطس 2018 وسرى من 15 أغسطس 2018. وهو القانون الذي يُستند إليه عادة في مصر في جرائم التهديد والابتزاز والتشهير عبر الإنترنت، ويقرر عقوبات على إساءة استخدام تقنية المعلومات." },
+        { title: "قانون رقم 151 لسنة 2020 بشأن حماية البيانات الشخصية", text: "ينظّم المعالجة الإلكترونية للبيانات الشخصية كليًا أو جزئيًا، ويضع شروط جمعها واستخدامها والاحتفاظ بها." }
+      ],
+      sourcesTitle: "المصادر",
+      sourcesNote: "كل رقم أو تاريخ في هذا الموقع مأخوذ من أحد هذه المصادر، ويمكنك فتحها للتأكد.",
+      sources: [
+        { label: "منظمة الصحة العالمية/أوروبا: واحد من كل ستة أطفال في سن المدرسة يتعرض للتنمر الإلكتروني (2024)", url: "https://www.who.int/europe/news/item/27-03-2024-one-in-six-school-aged-children-experiences-cyberbullying--finds-new-who-europe-study" },
+        { label: "اليونيسف: واحد من كل ثلاثة شباب في 30 دولة يقول إنه وقع ضحية تنمر إلكتروني (2019)", url: "https://www.unicef.org/press-releases/unicef-poll-more-third-young-people-30-countries-report-being-victim-online-bullying" },
+        { label: "اليونسكو: Behind the numbers، إنهاء العنف والتنمر في المدارس (2019)", url: "https://unesdoc.unesco.org/ark:/48223/pf0000366483" },
+        { label: "مركز بيو للأبحاث: المراهقون والتنمر الإلكتروني 2022", url: "https://www.pewresearch.org/internet/2022/12/15/teens-and-cyberbullying-2022/" },
+        { label: "CyberSafeKids: تقرير A Life Behind the Screens، 2024-2025 (أيرلندا)", url: "https://www.cybersafekids.ie/report2025/" },
+        { label: "مجلس أوروبا: اتفاقية بودابست بشأن الجريمة الإلكترونية", url: "https://www.coe.int/en/web/cybercrime/25-years-of-the-convention-on-cybercrime-budapest-convention-" },
+        { label: "المفوضية السامية لحقوق الإنسان: التعليق العام رقم 25 بشأن حقوق الطفل في البيئة الرقمية (2021)", url: "https://www.ohchr.org/en/documents/general-comments-and-recommendations/general-comment-no-25-2021-childrens-rights-relation" },
+        { label: "EUR-Lex: اللائحة (EU) 2022/2065، قانون الخدمات الرقمية", url: "https://eur-lex.europa.eu/eli/reg/2022/2065/oj/eng" },
+        { label: "WIPO Lex: مصر، قانون رقم 175 لسنة 2018 بشأن مكافحة جرائم تقنية المعلومات", url: "https://www.wipo.int/wipolex/en/legislation/details/19959" },
+        { label: "ILO NATLEX: مصر، قانون رقم 151 لسنة 2020 بشأن حماية البيانات الشخصية", url: "https://natlex.ilo.org/dyn/natlex2/natlex2/files/download/111246/EGY111246%20Eng.pdf" },
+        { label: "UNODC SHERLOC: مصر، قانون الطفل رقم 12 لسنة 1996 المعدّل بالقانون 126 لسنة 2008", url: "https://sherloc.unodc.org/cld/uploads/res/document/egy/2002/egypt_child_act_english_html/Egypt_Child_Act_English.pdf" }
+      ]
+    },
     dashboard: {
       title: "لوحة التحليلات",
       lead: "توزيع البلاغات حسب النوع والمنصة ودرجة الخطورة والفئة العمرية.",
-      sampleNote: "بيانات تجريبية للتوضيح",
+      sampleNote: "أرقام تجريبية للتوضيح",
       sampleText: "الأرقام في هذه الصفحة بيانات تجريبية أُنشئت لهذا العرض، وليست بلاغات حقيقية. لوحة Power BI الخاصة بالفريق تعتمد على مجموعة بيانات المشروع.",
       kpis: [
         { label: "بلاغات تجريبية", value: "1,000" },

@@ -6,7 +6,7 @@
   "use strict";
 
   var DEFAULT_LANG = "ar";
-  var state = { lang: DEFAULT_LANG, checklist: [false, false, false, false] };
+  var state = { lang: DEFAULT_LANG, checklist: [false, false, false, false], confirmClear: false };
 
   try {
     var saved = window.localStorage.getItem("cyberaware-lang");
@@ -47,9 +47,76 @@
     speech: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M8 7H6a3 3 0 0 0 0 6h2"/><path d="M16 7h2a3 3 0 0 1 0 6h-2"/><path d="M5 13h14"/></svg>',
     flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V4s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/></svg>',
     arrow: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
-    back: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>'
+    back: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5V12l3.2 2"/></svg>',
+    book: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/></svg>'
   };
   function icon(name) { return ICONS[name] || ICONS.chat; }
+
+  /* ---------- brand mark ---------- */
+  var uid = 0;
+  function logoMark(cls) {
+    uid++;
+    var g = "lg" + uid;
+    return '<svg class="logo-mark ' + (cls || "") + '" viewBox="0 0 48 48" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#7c5cf0"/><stop offset=".52" stop-color="#3f5bd9"/><stop offset="1" stop-color="#12a594"/>' +
+      '</linearGradient></defs>' +
+      '<rect x="1.5" y="1.5" width="45" height="45" rx="14" fill="url(#' + g + ')"/>' +
+      '<path d="M24 9.8l9.9 3.9v8.8c0 6.9-4.2 12.6-9.9 15-5.7-2.4-9.9-8.1-9.9-15v-8.8L24 9.8z" fill="#ffffff" opacity="0.96"/>' +
+      '<path d="M19.1 23.9l3.4 3.4 6.4-6.8" fill="none" stroke="#3f5bd9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="35.4" cy="12.6" r="4.4" fill="#ff7a59"/>' +
+      '</svg>';
+  }
+
+  /* ---------- hero illustration ---------- */
+  function heroArt() {
+    var label = state.lang === "ar" ? "رسم توضيحي: محادثة على الهاتف ودرع حماية" : "Illustration: a phone conversation and a shield";
+    return '<svg class="hero-svg" viewBox="0 0 480 420" role="img" aria-label="' + label + '">' +
+      '<defs>' +
+        '<linearGradient id="haCoral" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a76"/><stop offset="1" stop-color="#ff5f8f"/></linearGradient>' +
+        '<linearGradient id="haBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c5cf0"/><stop offset="1" stop-color="#3f5bd9"/></linearGradient>' +
+        '<linearGradient id="haTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12a594"/><stop offset="1" stop-color="#3f5bd9"/></linearGradient>' +
+      '</defs>' +
+      '<circle cx="240" cy="210" r="178" fill="rgba(255,255,255,.055)"/>' +
+      '<circle cx="240" cy="210" r="124" fill="rgba(255,255,255,.05)"/>' +
+      '<rect x="150" y="40" width="200" height="332" rx="30" fill="#ffffff" opacity=".97"/>' +
+      '<rect x="151" y="41" width="198" height="330" rx="29" fill="none" stroke="rgba(27,37,89,.10)" stroke-width="2"/>' +
+      '<rect x="222" y="52" width="56" height="8" rx="4" fill="rgba(27,37,89,.14)"/>' +
+      '<circle cx="181" cy="93" r="14" fill="url(#haTeal)"/>' +
+      '<rect x="203" y="85" width="72" height="8" rx="4" fill="rgba(27,37,89,.22)"/>' +
+      '<rect x="203" y="98" width="46" height="6" rx="3" fill="rgba(27,37,89,.12)"/>' +
+      '<rect x="150" y="119" width="200" height="2" fill="rgba(27,37,89,.08)"/>' +
+      '<rect x="168" y="140" width="140" height="52" rx="16" fill="#f1eefb"/>' +
+      '<rect x="183" y="157" width="98" height="7" rx="3.5" fill="rgba(63,91,217,.32)"/>' +
+      '<rect x="183" y="172" width="70" height="7" rx="3.5" fill="rgba(63,91,217,.2)"/>' +
+      '<rect x="168" y="204" width="124" height="40" rx="16" fill="#ffe6df"/>' +
+      '<rect x="183" y="220" width="86" height="7" rx="3.5" fill="rgba(242,100,60,.45)"/>' +
+      '<rect x="196" y="256" width="136" height="46" rx="16" fill="url(#haBlue)"/>' +
+      '<circle cx="232" cy="279" r="4.2" fill="#ffffff" opacity=".92"/>' +
+      '<circle cx="248" cy="279" r="4.2" fill="#ffffff" opacity=".92"/>' +
+      '<circle cx="264" cy="279" r="4.2" fill="#ffffff" opacity=".92"/>' +
+      '<rect x="196" y="316" width="136" height="34" rx="17" fill="#fff6ef" stroke="rgba(242,100,60,.35)"/>' +
+      '<path d="M214 340v-14l12 4-12 4z" fill="#f2643c"/>' +
+      '<rect x="234" y="329" width="60" height="7" rx="3.5" fill="rgba(242,100,60,.5)"/>' +
+      '<g transform="translate(322 268)">' +
+        '<circle r="46" fill="#ffffff"/>' +
+        '<path d="M0 -28l20 8v17c0 14-9 26-20 30-11-4-20-16-20-30v-17L0 -28z" fill="url(#haTeal)"/>' +
+        '<path d="M-9.5 1l7 7 13-14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</g>' +
+      '<g transform="translate(116 152) rotate(-12)">' +
+        '<path d="M0 14c-10-8-18-13-18-22a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 9-8 14-18 22z" fill="url(#haCoral)"/>' +
+      '</g>' +
+      '<path d="M380 92l5.6 15.4 15.4 5.6-15.4 5.6-5.6 15.4-5.6-15.4-15.4-5.6 15.4-5.6z" fill="#ffd166"/>' +
+      '<path d="M118 276l4 10.5 10.5 4-10.5 4-4 10.5-4-10.5-10.5-4 10.5-4z" fill="rgba(255,255,255,.72)"/>' +
+      '<g transform="translate(70 330)">' +
+        '<rect width="112" height="36" rx="18" fill="rgba(255,255,255,.16)" stroke="rgba(255,255,255,.38)"/>' +
+        '<circle cx="22" cy="18" r="10" fill="none" stroke="#ffffff" stroke-width="2.4"/>' +
+        '<path d="M15 25l14-14" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>' +
+        '<rect x="42" y="14" width="52" height="8" rx="4" fill="rgba(255,255,255,.75)"/>' +
+      '</g>' +
+      '</svg>';
+  }
 
   /* ---------- header / footer ---------- */
   function renderChrome() {
@@ -61,12 +128,13 @@
     header.innerHTML =
       '<div class="header-inner">' +
         '<div class="brand" onclick="CyberAware.go(\'home\')" role="button" tabindex="0" aria-label="' + esc(t.siteName) + '">' +
-          '<div class="brand-mark">' + (state.lang === "ar" ? "و" : "CA") + '</div>' +
-          '<div><div class="brand-name">' + esc(t.siteName) + '</div><div class="brand-tag">' + esc(t.siteTag) + '</div></div>' +
+          logoMark() +
+          '<div class="brand-text"><div class="brand-name">' + esc(t.siteName) + '</div><div class="brand-tag">' + esc(t.siteTag) + '</div></div>' +
         '</div>' +
         '<nav class="nav" aria-label="Main">' +
           navLink("home", nav.home, route) +
           navLink("types", nav.types, route) +
+          navLink("history", nav.history, route) +
           navLink("guide", nav.guide, route) +
           navLink("report", nav.report, route) +
           navLink("rights", nav.rights, route) +
@@ -77,7 +145,7 @@
 
     document.getElementById("site-footer").innerHTML =
       '<div class="wrap">' +
-        '<div><strong>' + esc(t.siteName) + '</strong> · ' + esc(t.siteTag) + '</div>' +
+        '<div class="footer-brand">' + logoMark("sm") + '<div><strong>' + esc(t.siteName) + '</strong><div class="footer-tag">' + esc(t.siteTag) + '</div></div></div>' +
         '<div>' + esc(t.footer.line1) + '</div>' +
         '<div class="hot">' + esc(t.footer.hotlines) + '</div>' +
         '<div>' + esc(t.footer.line2) + '</div>' +
@@ -95,7 +163,7 @@
     if (!h) return { page: "home" };
     var parts = h.split("/");
     if (parts[0] === "type" && parts[1]) return { page: "type", id: parts[1] };
-    if (["home", "types", "guide", "report", "rights", "dashboard"].indexOf(parts[0]) >= 0) {
+    if (["home", "types", "history", "guide", "report", "rights", "dashboard"].indexOf(parts[0]) >= 0) {
       return { page: parts[0] };
     }
     return { page: "home" };
@@ -107,25 +175,34 @@
     var h = t.home;
     var out = [];
 
-    out.push('<div class="hero"><div class="wrap">');
-    out.push('<span class="badge">' + esc(h.badge) + '</span>');
-    out.push('<h1>' + esc(h.title) + '</h1>');
+    out.push('<div class="hero"><div class="wrap"><div class="hero-grid">');
+    out.push('<div class="hero-copy">');
+    out.push('<span class="badge"><span class="dotpulse"></span>' + esc(h.badge) + '</span>');
+    var headline = esc(h.title);
+    if (h.hl) {
+      var hl = esc(h.hl);
+      if (headline.indexOf(hl) >= 0) headline = headline.replace(hl, '<span class="hl">' + hl + '</span>');
+    }
+    out.push('<h1>' + headline + '</h1>');
     out.push('<p class="lead">' + esc(h.lead) + '</p>');
     out.push('<div class="hero-actions">');
     out.push('<a class="btn" href="#/types">' + esc(h.cta1) + '</a>');
     out.push('<a class="btn btn-ghost" href="#/report">' + esc(h.cta2) + '</a>');
+    out.push('</div></div>');
+    out.push('<div class="hero-art">' + heroArt() + '</div>');
     out.push('</div></div></div>');
 
     out.push('<div class="wrap">');
 
     out.push('<div class="stat-row" style="margin-top:-30px">');
     h.stats.forEach(function (s) {
-      out.push('<div class="stat"><div class="num">' + esc(s.value) + '</div><div class="lbl">' + esc(s.label) + '</div></div>');
+      out.push('<div class="stat"><div class="num">' + esc(s.value) + '</div><div class="lbl">' + esc(s.label) + '</div>' +
+        (s.src ? '<div class="stat-src">' + esc(s.src) + '</div>' : '') + '</div>');
     });
     out.push('</div>');
 
     out.push('<section class="block">');
-    out.push('<h2 class="section-title">' + esc(h.typesTitle) + '</h2>');
+    out.push('<h2 class="section-title"><span class="bar"></span>' + esc(h.typesTitle) + '</h2>');
     out.push('<p class="section-lead">' + esc(h.typesLead) + '</p>');
     out.push('<div class="grid grid-3">');
     types().forEach(function (ty) {
@@ -134,10 +211,13 @@
     out.push('</div></section>');
 
     out.push('<section class="block">');
-    out.push('<h2 class="section-title">' + esc(h.sectionsTitle) + '</h2>');
+    out.push('<h2 class="section-title"><span class="bar"></span>' + esc(h.sectionsTitle) + '</h2>');
     out.push('<div class="grid grid-3">');
+    var secIcons = { types: "users", history: "book", guide: "shield-check", report: "flag", rights: "speech", dashboard: "database" };
     h.sections.forEach(function (s) {
-      out.push('<a class="link-card" href="#/' + s.page + '"><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></a>');
+      out.push('<a class="link-card" href="#/' + s.page + '">' +
+        '<span class="type-icon" style="width:40px;height:40px;border-radius:12px;margin-bottom:12px">' + icon(secIcons[s.page] || "chat") + '</span>' +
+        '<h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p></a>');
     });
     out.push('</div></section>');
 
@@ -153,7 +233,8 @@
 
   function typeCard(ty) {
     var t = T();
-    return '<button class="type-card" onclick="CyberAware.go(\'type/' + ty.id + '\')">' +
+    return '<button class="type-card accent-' + ty.id + '" onclick="CyberAware.go(\'type/' + ty.id + '\')">' +
+      '<span class="type-wm" aria-hidden="true">' + icon(ty.icon) + '</span>' +
       '<div class="type-icon">' + icon(ty.icon) + '</div>' +
       '<span class="type-tag">' + esc(ty.tag) + '</span>' +
       '<h3>' + esc(ty.name) + '</h3>' +
@@ -181,9 +262,10 @@
 
     out.push('<button class="back-link" onclick="CyberAware.go(\'types\')">' + icon("back") + esc(t.typesPage.back) + '</button>');
 
-    out.push('<div class="detail-head">');
-    out.push('<h1>' + esc(ty.name) + '</h1>');
-    out.push('<p>' + esc(ty.blurb) + '</p>');
+    out.push('<div class="detail-head accent-' + ty.id + '">');
+    out.push('<div class="head-icon">' + icon(ty.icon) + '</div>');
+    out.push('<div class="head-body"><h1>' + esc(ty.name) + '</h1>');
+    out.push('<p>' + esc(ty.blurb) + '</p></div>');
     out.push('</div>');
 
     out.push('<div class="detail-grid">');
@@ -205,7 +287,7 @@
     out.push('</div>');
 
     out.push('<div class="phenomenon" style="margin-top:18px">');
-    out.push('<h2 class="section-title" style="font-size:16px">' + esc(L.phenomenon) + '</h2>');
+    out.push('<h2 class="section-title" style="font-size:16px"><span class="bar"></span>' + esc(L.phenomenon) + '</h2>');
     out.push('<h3>' + esc(ty.phenomenon.title) + '</h3>');
     out.push('<p>' + esc(ty.phenomenon.text) + '</p>');
     if (ty.phenomenon.stat) {
@@ -220,7 +302,7 @@
     }
 
     out.push('<div class="card" style="margin-top:18px">');
-    out.push('<h2 class="section-title" style="font-size:16px">' + esc(L.authorities) + '</h2>');
+    out.push('<h2 class="section-title" style="font-size:16px"><span class="bar"></span>' + esc(L.authorities) + '</h2>');
     out.push('<ul class="authorities-list">');
     ty.authorities.forEach(function (a) {
       out.push('<li><span class="dot"></span><span>' + esc(a) + '</span></li>');
@@ -260,13 +342,13 @@
     var out = ['<div class="wrap">'];
     out.push('<div class="page-head"><h1>' + esc(g.title) + '</h1><p>' + esc(g.lead) + '</p></div>');
 
-    out.push('<section class="block"><h2 class="section-title">' + esc(g.stepsTitle) + '</h2><div class="card"><ol class="steps">');
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(g.stepsTitle) + '</h2><div class="card"><ol class="steps">');
     g.steps.forEach(function (s) {
       out.push('<li><strong>' + esc(s.t) + '</strong> — ' + esc(s.d) + '</li>');
     });
     out.push('</ol></div></section>');
 
-    out.push('<section class="block"><h2 class="section-title">' + esc(g.quickTitle) + '</h2>');
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(g.quickTitle) + '</h2>');
     out.push('<p class="section-lead">' + esc(g.quickLead) + '</p><div class="grid grid-3">');
     types().forEach(function (ty) {
       out.push('<div class="card"><div class="type-icon" style="width:38px;height:38px;border-radius:10px;margin-bottom:10px">' + icon(ty.icon) + '</div>' +
@@ -278,7 +360,7 @@
     });
     out.push('</div></section>');
 
-    out.push('<section class="block"><h2 class="section-title">' + esc(g.safetyTitle) + '</h2>');
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(g.safetyTitle) + '</h2>');
     out.push('<p class="section-lead">' + esc(g.safetyLead) + '</p>');
     out.push('<div class="grid grid-2" style="margin-bottom:16px">');
     out.push('<div class="card"><h3 style="font-size:15.5px;margin-bottom:12px">' + esc(g.risksTitle) + '</h3>');
@@ -293,14 +375,14 @@
     out.push('</ul></div></div>');
     out.push('</section>');
 
-    out.push('<section class="block"><h2 class="section-title">' + esc(g.checklistTitle) + '</h2>');
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(g.checklistTitle) + '</h2>');
     out.push('<p class="section-lead">' + esc(g.checklistLead) + '</p>');
     out.push('<div id="checklist-host"></div>');
     out.push('<div class="score-box"><div class="val" id="score-val">0/4</div><div class="txt" id="score-txt">' + esc(g.scoreText[0]) + '</div></div>');
     out.push('<div class="callout info" style="margin-top:16px"><p style="margin:0">' + esc(g.safetyMsg) + '</p></div>');
     out.push('</section>');
 
-    out.push('<section class="block"><h2 class="section-title">' + esc(g.hotlineTitle) + '</h2>');
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(g.hotlineTitle) + '</h2>');
     g.hotlines.forEach(function (h) {
       out.push('<div class="hotline"><div class="num">' + esc(h.n) + '</div><div class="body"><strong>' + esc(h.t) + '</strong><span>' + esc(h.d) + '</span></div></div>');
     });
@@ -377,8 +459,92 @@
     r.steps.forEach(function (s) { out.push('<li>' + esc(s) + '</li>'); });
     out.push('</ol></div>');
     out.push('</div>');
-    out.push('</div></div>');
+    out.push('</div>');
+
+    out.push('<section class="block" style="margin-top:26px"><div class="card saved-card">');
+    out.push('<div class="saved-head">');
+    out.push('<div class="saved-head-text"><h3>' + esc(r.savedTitle) + '</h3><p class="saved-lead">' + esc(r.savedLead) + '</p></div>');
+    out.push('<div class="saved-count"><span class="count-pill" id="savedCount">0</span><span class="count-lbl">' + esc(r.savedCount) + '</span></div>');
+    out.push('</div>');
+    out.push('<div id="savedList"></div>');
+    out.push('<div class="saved-actions" id="savedActions"></div>');
+    out.push('</div></section>');
+
+    out.push('</div>');
     return out.join("");
+  }
+
+  /* ---------- saved demo reports (this browser only) ---------- */
+  var REPORTS_KEY = "cyberaware-demo-reports";
+
+  function loadReports() {
+    try {
+      var raw = window.localStorage.getItem(REPORTS_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(arr) === "[object Array]" ? arr : [];
+    } catch (e) { return []; }
+  }
+
+  function writeReports(list) {
+    try { window.localStorage.setItem(REPORTS_KEY, JSON.stringify(list.slice(0, 50))); return true; }
+    catch (e) { return false; }
+  }
+
+  function reportDate(ts) {
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return d.toLocaleString(state.lang === "ar" ? "ar-EG" : "en-GB", {
+        day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit"
+      });
+    } catch (e) { return d.toISOString().slice(0, 16).replace("T", " "); }
+  }
+
+  function renderSaved() {
+    var r = T().report;
+    var list = loadReports();
+    var countEl = document.getElementById("savedCount");
+    if (countEl) countEl.textContent = list.length;
+
+    var host = document.getElementById("savedList");
+    if (host) {
+      if (!list.length) {
+        host.innerHTML = '<p class="saved-empty">' + esc(r.savedEmpty) + '</p>';
+      } else {
+        var sevClass = ["low", "med", "high", "unsure"];
+        var rows = list.map(function (item) {
+          var typeLabel = r.typeOptions[item.t] || "";
+          var platLabel = r.platformOptions[item.p] || "";
+          var sevLabel = r.severityOptions[item.s] || "";
+          var cls = sevClass[item.s - 1] || "unsure";
+          return '<tr>' +
+            '<td data-label="' + esc(r.savedCols.type) + '"><span class="cell-strong">' + esc(typeLabel) + '</span></td>' +
+            '<td data-label="' + esc(r.savedCols.platform) + '">' + esc(platLabel) + '</td>' +
+            '<td data-label="' + esc(r.savedCols.severity) + '"><span class="sev sev-' + cls + '">' + esc(sevLabel) + '</span></td>' +
+            '<td data-label="' + esc(r.savedCols.date) + '" class="cell-date">' + esc(reportDate(item.ts)) + '</td>' +
+            '</tr>';
+        }).join("");
+        host.innerHTML = '<div class="saved-table-wrap"><table class="saved-table"><thead><tr>' +
+          '<th>' + esc(r.savedCols.type) + '</th>' +
+          '<th>' + esc(r.savedCols.platform) + '</th>' +
+          '<th>' + esc(r.savedCols.severity) + '</th>' +
+          '<th>' + esc(r.savedCols.date) + '</th>' +
+          '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+      }
+    }
+
+    var actions = document.getElementById("savedActions");
+    if (actions) {
+      if (!list.length) {
+        actions.innerHTML = "";
+      } else if (state.confirmClear) {
+        actions.innerHTML = '<span class="saved-confirm-text">' + esc(r.savedConfirm) + '</span>' +
+          '<button type="button" class="btn-sm danger" onclick="CyberAware.clearReports(true)">' + esc(r.savedConfirmYes) + '</button>' +
+          '<button type="button" class="btn-sm" onclick="CyberAware.clearReports(false)">' + esc(r.savedConfirmNo) + '</button>';
+      } else {
+        actions.innerHTML = '<button type="button" class="btn-sm" onclick="CyberAware.askClear()">' + esc(r.savedClear) + '</button>';
+      }
+    }
   }
 
   function bindForm() {
@@ -401,11 +567,25 @@
         return;
       }
       err.classList.remove("show");
+
+      var entry = {
+        ts: new Date().toISOString(),
+        t: document.getElementById("bullyingType").selectedIndex,
+        p: document.getElementById("platform").selectedIndex,
+        s: document.getElementById("severity").selectedIndex
+      };
+      var saved = loadReports();
+      saved.unshift(entry);
+      var stored = writeReports(saved);
+
       ok.classList.add("show");
-      ok.innerHTML = '<h3>' + esc(r.successTitle) + '</h3><p>' + esc(r.successText) + '</p><p>' + esc(r.successNote) + '</p>';
+      ok.innerHTML = '<h3>' + esc(r.successTitle) + '</h3><p>' + esc(r.successText) + '</p>' +
+        '<p>' + esc(stored ? r.successNote : r.error) + '</p>';
       form.reset();
       var sels = form.querySelectorAll("select");
       for (var i = 0; i < sels.length; i++) sels[i].selectedIndex = 0;
+      state.confirmClear = false;
+      renderSaved();
       ok.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   }
@@ -415,7 +595,7 @@
     var R = t.rights;
     var out = ['<div class="wrap">'];
     out.push('<div class="page-head"><h1>' + esc(R.title) + '</h1><p>' + esc(R.lead) + '</p></div>');
-    out.push('<h2 class="section-title" style="margin-bottom:16px">' + esc(R.cardsTitle) + '</h2>');
+    out.push('<h2 class="section-title" style="margin-bottom:16px"><span class="bar"></span>' + esc(R.cardsTitle) + '</h2>');
 
     R.rights.forEach(function (r) {
       out.push('<div class="card right-card">');
@@ -448,7 +628,7 @@
   }
 
   /* ---------- charts ---------- */
-  var PALETTE = ["#3157a4", "#4f7fd4", "#7aa5e8", "#2f9e8f", "#e8a33d", "#c2506a", "#8a6fd0"];
+  var PALETTE = ["#3f5bd9", "#7c5cf0", "#f2643c", "#f59e0b", "#12a594", "#ec4899", "#d93a42"];
 
   function donutChart(items) {
     var total = items.reduce(function (a, b) { return a + b.value; }, 0);
@@ -484,10 +664,11 @@
   function columnChart(items, unit) {
     var max = Math.max.apply(null, items.map(function (i) { return i.value; }));
     var html = '<div class="cols">';
-    items.forEach(function (it) {
+    items.forEach(function (it, i) {
       var h = (it.value / max) * 100;
+      var colColour = PALETTE[i % PALETTE.length];
       html += '<div class="col"><span class="v">' + it.value + (unit || "%") + '</span>' +
-        '<span class="bar" style="height:' + h.toFixed(1) + '%"></span>' +
+        '<span class="bar" style="height:' + h.toFixed(1) + '%;background:linear-gradient(180deg,' + colColour + ',' + colColour + 'cc)"></span>' +
         '<span class="cap">' + esc(it.label) + '</span></div>';
     });
     html += '</div>';
@@ -517,7 +698,7 @@
         '<text x="' + (padL - 6) + '" y="' + (gy + 4).toFixed(1) + '" text-anchor="end" font-size="' + fs + '" fill="#98a2b3">' + gv + '</text>';
     }
     var dots = pts.map(function (p) {
-      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" fill="#3157a4"/>';
+      return '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3" fill="#7c5cf0"/>';
     }).join("");
     var xlabels = labels.map(function (l, i) {
       if (labels.length > 8 && i % skip !== 0) return "";
@@ -525,12 +706,12 @@
       return '<text x="' + x.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="' + fs + '" fill="#98a2b3">' + esc(l) + '</text>';
     }).join("");
     return '<svg class="line-chart" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="xMidYMid meet" role="img">' +
-      '<defs><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0%" stop-color="#3157a4" stop-opacity="0.22"/><stop offset="100%" stop-color="#3157a4" stop-opacity="0"/>' +
+      '<defs><linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#3f5bd9"/><stop offset="100%" stop-color="#ec4899"/></linearGradient><linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#3f5bd9" stop-opacity="0.22"/><stop offset="100%" stop-color="#3f5bd9" stop-opacity="0"/>' +
       '</linearGradient></defs>' +
       gridLines +
       '<polygon points="' + area + '" fill="url(#areaGrad)"/>' +
-      '<polyline points="' + line + '" fill="none" stroke="#3157a4" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>' +
+      '<polyline points="' + line + '" fill="none" stroke="url(#lineGrad)" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>' +
       dots + xlabels + '</svg>';
   }
 
@@ -567,6 +748,49 @@
   }
 
   /* ---------- render ---------- */
+  function viewHistory() {
+    var t = T();
+    var h = t.history;
+    var out = ['<div class="wrap">'];
+    out.push('<div class="page-head"><h1>' + esc(h.title) + '</h1><p>' + esc(h.lead) + '</p></div>');
+
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(h.originTitle) + '</h2>');
+    out.push('<div class="card origin-card"><p class="origin-text">' + esc(h.originText) + '</p><p class="origin-note">' + esc(h.originNote) + '</p></div></section>');
+
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(h.timelineTitle) + '</h2>');
+    out.push('<p class="section-lead">' + esc(h.timelineLead) + '</p><ol class="timeline">');
+    h.timeline.forEach(function (it) {
+      out.push('<li><span class="tl-year">' + esc(it.year) + '</span>' +
+        '<div class="tl-body"><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p></div></li>');
+    });
+    out.push('</ol></section>');
+
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(h.lawTitle) + '</h2>');
+    out.push('<p class="section-lead">' + esc(h.lawLead) + '</p><div class="grid grid-2">');
+    h.law.forEach(function (it) {
+      out.push('<div class="card law-card"><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p>' +
+        '<span class="law-src">' + esc(it.src) + '</span></div>');
+    });
+    out.push('</div></section>');
+
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(h.egyptTitle) + '</h2>');
+    out.push('<p class="section-lead">' + esc(h.egyptLead) + '</p><div class="grid grid-3">');
+    h.egypt.forEach(function (it) {
+      out.push('<div class="card law-card eg"><h3>' + esc(it.title) + '</h3><p>' + esc(it.text) + '</p></div>');
+    });
+    out.push('</div></section>');
+
+    out.push('<section class="block"><h2 class="section-title"><span class="bar"></span>' + esc(h.sourcesTitle) + '</h2>');
+    out.push('<p class="section-lead">' + esc(h.sourcesNote) + '</p><div class="card"><ul class="src-list">');
+    h.sources.forEach(function (it) {
+      out.push('<li><a href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.label) + '</a></li>');
+    });
+    out.push('</ul></div></section>');
+
+    out.push('</div>');
+    return out.join("");
+  }
+
   function render() {
     var route = currentRoute();
     var app = document.getElementById("app");
@@ -574,6 +798,7 @@
 
     switch (route.page) {
       case "types": html = viewTypes(); break;
+      case "history": html = viewHistory(); break;
       case "type": html = viewType(route.id); break;
       case "guide": html = viewGuide(); break;
       case "report": html = viewReport(); break;
@@ -586,7 +811,7 @@
     renderChrome();
 
     if (route.page === "guide") renderChecklist();
-    if (route.page === "report") bindForm();
+    if (route.page === "report") { bindForm(); renderSaved(); }
 
     document.documentElement.setAttribute("dir", T().dir);
     document.documentElement.setAttribute("lang", T().lang);
@@ -604,7 +829,16 @@
     render();
   }
 
-  window.CyberAware = { go: go, toggleLang: toggleLang };
+  window.CyberAware = {
+    go: go,
+    toggleLang: toggleLang,
+    askClear: function () { state.confirmClear = true; renderSaved(); },
+    clearReports: function (confirmed) {
+      state.confirmClear = false;
+      if (confirmed) { try { window.localStorage.removeItem(REPORTS_KEY); } catch (e) {} }
+      renderSaved();
+    }
+  };
 
   document.addEventListener("DOMContentLoaded", function () {
     document.documentElement.setAttribute("dir", T().dir);
